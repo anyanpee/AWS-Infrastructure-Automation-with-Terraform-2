@@ -237,8 +237,7 @@ Initialize Terraform:
 terraform init
 ```
 
-![Terraform Plan Screenshot]
-![](<terraform plan Screenshot .png>)
+![Terraform Plan Screenshot](screenshots/terraform-plan-screenshot-main.png)
 
 Plan the infrastructure:
 ```bash
@@ -250,20 +249,17 @@ Apply the configuration:
 terraform apply
 ```
 
-![Terraform Apply Success Screenshot]
-![](<terraform apply successfull nat gateway,Vpc, subnets created Screenshot .png>)
+![Terraform Apply Success Screenshot](screenshots/terraform-apply-successful-nat-gateway-subnets-create.png)
 
 ### Step 6: Verify VPC and Subnets
 
 Check the VPC in AWS Console:
 
-![VPC on Console Screenshot]
-![](<Vpc on console Screenshot .png>)
+![VPC on Console Screenshot](screenshots/vpc-on-console-screenshot.png)
 
 Verify subnets creation:
 
-![Subnets on Console Screenshot]
-![](<subnets on console Screenshot .png>)
+![Subnets on Console Screenshot](screenshots/subnets-on-console-screenshot.png)
 
 ## Phase 2: Internet Gateway and NAT Gateway
 
@@ -284,8 +280,7 @@ resource "aws_internet_gateway" "ig" {
 }
 ```
 
-![Internet Gateway Screenshot]
-![](<internet gateway Screenshot .png>)
+![Internet Gateway Screenshot](screenshots/internet-gateway-screenshot.png)
 
 ### Step 8: Create NAT Gateway with Elastic IP
 
@@ -318,12 +313,10 @@ resource "aws_nat_gateway" "nat" {
 }
 ```
 
-![Elastic IP Screenshot]
-![](<elastic ip Screenshot .png>)
+![Elastic IP Screenshot](screenshots/elastic-ip-screenshot.png)
 
 
-![NAT Gateway Screenshot]
-![](<Nat gateway Screenshot 2025-10-26 064358.png>)
+![NAT Gateway Screenshot](screenshots/nat-gateway-screenshot-2025-10-26-064358.png)
 
 ## Phase 3: Route Tables and Security Groups
 
@@ -370,15 +363,13 @@ resource "aws_route_table_association" "public-subnets-assoc" {
 }
 ```
 
-![Route Table Screenshot]
-![](<Route table Screenshot .png>)
+![Route Table Screenshot](screenshots/route-table-screenshot.png)
 
 ### Step 10: Create Security Groups
 
 Create `security.tf`:
 
-![Security Group Screenshot]
-![](<Security group Screenshot.png>)
+![Security Group Screenshot](screenshots/security-group-screenshot.png)
 
 ## Phase 4: IAM Roles and Load Balancers
 
@@ -439,9 +430,7 @@ resource "aws_iam_instance_profile" "ip" {
 }
 ```
 
-![EC2 Instance Role Screenshot]
-
-![](<Ec2 instance role Screenshot.png>)
+![EC2 Instance Role Screenshot](screenshots/ec2-instance-role-screenshot.png)
 
 ### Step 12: Create Load Balancers
 
@@ -589,12 +578,10 @@ resource "aws_lb_listener_rule" "tooling-listener" {
 }
 ```
 
-![Load Balancer Screenshot]
-![](<load balancer Screenshot .png>)
+![Load Balancer Screenshot](screenshots/load-balancer-screenshot.png)
 
 
-![Target Group Screenshot]
-![](<Target group Screenshot .png>)
+![Target Group Screenshot](screenshots/target-group-screenshot.png)
 
 ## Phase 5: Auto Scaling Groups and Storage
 
@@ -754,15 +741,12 @@ resource "aws_autoscaling_attachment" "asg_attachment_nginx" {
 }
 ```
 
-![Launch Template Screenshot]
-![](<launch template Screenshot .png>)
+![Launch Template Screenshot](screenshots/launch-template-screenshot.png)
 
 
-![Autoscaling Group Screenshot]
-![](<autoscaling group Screenshot .png>)
+![Autoscaling Group Screenshot](screenshots/autoscaling-group-screenshot.png)
 
-![SNS CloudWatch Alarm Topic Screenshot]
-![](<Sns cloudwatch alarm topic Screenshot .png>)
+![SNS CloudWatch Alarm Topic Screenshot](screenshots/sns-cloudwatch-alarm-topic-screenshot.png)
 
 ### Step 14: Create WordPress and Tooling ASG
 
@@ -1011,8 +995,7 @@ resource "aws_efs_access_point" "tooling" {
 }
 ```
 
-![Elastic File System Screenshot]
-![](<elastic file system Screenshot .png>)
+![Elastic File System Screenshot](screenshots/elastic-file-system-screenshot.png)
 
 
 ## Phase 6: Database Configuration
@@ -1066,8 +1049,7 @@ resource "aws_db_instance" "ACS-rds" {
 }
 ```
 
-![RDS Database Screenshot]
-![](<Rds database Screenshot .png>)
+![RDS Database Screenshot](screenshots/rds-database-screenshot.png)
 
 ### Step 17: Create Outputs
 

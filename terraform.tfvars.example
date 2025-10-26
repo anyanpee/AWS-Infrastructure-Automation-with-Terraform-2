@@ -1,0 +1,28 @@
+region = "eu-west-1"
+vpc_cidr = "172.16.0.0/16"
+enable_dns_support = "true"
+enable_dns_hostnames = "true"
+preferred_number_of_public_subnets = 2
+preferred_number_of_private_subnets = 4
+name = "ACS"
+environment = "production"
+owner_email = "your-email@company.com"
+managed_by = "Terraform"
+billing_account = "1234567890"
+
+# Key pair name (create this in AWS Console first)
+keypair = "your-ec2-key"
+
+# AWS account number (replace with your account number)
+account_no = 123456789012
+
+# RDS Database credentials (change these values)
+db_username = "admin"
+db_password = "your-secure-password"
+
+tags = {
+  Environment     = "production"
+  Owner-Email     = "your-email@company.com"
+  Managed-By      = "Terraform"
+  Billing-Account = "1234567890"
+}

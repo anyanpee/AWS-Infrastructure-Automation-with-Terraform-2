@@ -3,8 +3,26 @@ data "aws_availability_zones" "available" {
     state = "available"
 }
 
+# Get latest Amazon Linux 2 AMI
+data "aws_ami" "amazon-linux" {
+    most_recent = true
+    owners = ["amazon"]
+    
+    filter {
+        name = "name"
+        values = ["amzn2-ami-hvm-*-x86_64-gp2"]
+    }
+    
+    filter {
+        name = "virtualization-type"
+        values = ["hvm"]
+    }
+}
+
 provider "aws" {
-    region = var.region
+    region = "eu-west-1"
+    skip_credentials_validation = true
+    skip_requesting_account_id  = true
 }
 
 # Create VPC
@@ -12,6 +30,13 @@ resource "aws_vpc" "main" {
     cidr_block = var.vpc_cidr
     enable_dns_support = var.enable_dns_support
     enable_dns_hostnames = var.enable_dns_hostnames
+
+    tags = merge(
+        var.tags,
+        {
+            Name = format("%s-VPC", var.name)
+        }
+    )
 }
 
 # Create public subnets
@@ -21,4 +46,26 @@ resource "aws_subnet" "public" {
     cidr_block = cidrsubnet(var.vpc_cidr, 4, count.index)
     map_public_ip_on_launch = true
     availability_zone = data.aws_availability_zones.available.names[count.index]
+
+    tags = merge(
+        var.tags,
+        {
+            Name = format("PublicSubnet-%s", count.index)
+        }
+    )
+}
+
+# Create private subnets
+resource "aws_subnet" "private" {
+    count = var.preferred_number_of_private_subnets == null ? length(data.aws_availability_zones.available.names) : var.preferred_number_of_private_subnets
+    vpc_id = aws_vpc.main.id
+    cidr_block = cidrsubnet(var.vpc_cidr, 4, count.index + 2)
+    availability_zone = data.aws_availability_zones.available.names[count.index % length(data.aws_availability_zones.available.names)]
+
+    tags = merge(
+        var.tags,
+        {
+            Name = format("PrivateSubnet-%s", count.index)
+        }
+    )
 }
